@@ -111,25 +111,25 @@ export function OwnerConsoleView({
   const selectedDateLabel = formatDateParts(selectedDate, today).fullLabel;
 
   return (
-    <div className="space-y-6 animate-fade-up">
+    <div className="space-y-5 animate-fade-up sm:space-y-6">
       {/* Header + Date Selector */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
             Garage Owner Console
           </span>
-          <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">
+          <h1 className="mt-1 font-display text-xl font-bold text-slate-900 sm:text-2xl">
             Bay Schedule &amp; Appointments
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
             Manage incoming customer bookings, update wash progress, or block slots for
             maintenance.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2">
-            <CalendarDays className="h-4 w-4 text-sky-600" />
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
+          <div className="flex w-full items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 sm:w-auto sm:py-2">
+            <CalendarDays className="h-4 w-4 shrink-0 text-sky-600" />
             <select
               value={selectedDate}
               onChange={(e) => {
@@ -137,7 +137,7 @@ export function OwnerConsoleView({
                 setShowAllDates(false);
               }}
               aria-label="Select schedule date"
-              className="bg-transparent text-sm font-semibold text-slate-800 focus:outline-none"
+              className="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none sm:w-auto"
             >
               {daySummaries.map((d) => {
                 const info = formatDateParts(d.date, today);
@@ -153,26 +153,28 @@ export function OwnerConsoleView({
             </select>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowAllDates((v) => !v)}
-            className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
-              showAllDates
-                ? 'border-sky-500 bg-sky-50 text-sky-700'
-                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-            }`}
-          >
-            {showAllDates ? 'Showing All Dates' : 'Show All Upcoming'}
-          </button>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+            <button
+              type="button"
+              onClick={() => setShowAllDates((v) => !v)}
+              className={`rounded-xl border px-3 py-2.5 text-xs font-semibold transition sm:px-3.5 sm:py-2 ${
+                showAllDates
+                  ? 'border-sky-500 bg-sky-50 text-sky-700'
+                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              {showAllDates ? 'All Dates On' : 'All Upcoming'}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => void loadConsoleData()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
-          >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            Refresh
-          </button>
+            <button
+              type="button"
+              onClick={() => void loadConsoleData()}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 sm:px-3.5 sm:py-2"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
+          </div>
         </div>
       </div>
 
@@ -229,7 +231,7 @@ export function OwnerConsoleView({
       )}
 
       {/* Bay Slot Control Grid for Selected Date */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
           <div>
             <h2 className="font-display text-base font-bold text-slate-900">
@@ -262,8 +264,8 @@ export function OwnerConsoleView({
                     : 'border-slate-200 bg-slate-50/50 hover:bg-white'
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-bold text-slate-900">
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <span className="font-display text-xs font-bold text-slate-900 sm:text-sm">
                     {slot.label}
                   </span>
                   <span
@@ -277,7 +279,7 @@ export function OwnerConsoleView({
                         : 'bg-emerald-100 text-emerald-700'
                     }`}
                   >
-                    {slot.status}
+                    {slot.status === 'available' ? 'open' : slot.status}
                   </span>
                 </div>
 
@@ -323,12 +325,12 @@ export function OwnerConsoleView({
 
       {/* Bookings List */}
       <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
-          <h2 className="font-display text-base font-bold text-slate-900">
+        <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3.5 sm:px-6 sm:py-4">
+          <h2 className="font-display text-sm font-bold text-slate-900 sm:text-base">
             {showAllDates ? 'All Upcoming Appointments' : `Appointments for ${selectedDateLabel}`}
           </h2>
-          <span className="text-xs font-medium text-slate-500">
-            {adminData?.bookings.length ?? 0} total records
+          <span className="shrink-0 text-xs font-medium text-slate-500">
+            {adminData?.bookings.length ?? 0} records
           </span>
         </div>
 
@@ -343,7 +345,7 @@ export function OwnerConsoleView({
               return (
                 <div
                   key={b.id}
-                  className="flex flex-col gap-4 px-6 py-4 transition hover:bg-slate-50/70 lg:flex-row lg:items-center lg:justify-between"
+                  className="flex flex-col gap-3.5 px-4 py-4 transition hover:bg-slate-50/70 sm:px-6 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2.5">

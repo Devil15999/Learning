@@ -76,32 +76,32 @@ export function MyBookingsView({
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 animate-fade-up">
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="font-display text-2xl font-bold text-slate-900">
+    <div className="mx-auto max-w-4xl space-y-5 animate-fade-up sm:space-y-6">
+      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
+        <h1 className="font-display text-xl font-bold text-slate-900 sm:text-2xl">
           Check or Manage Your Wash Booking
         </h1>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
           Need to verify your slot time or change plans? Enter your Booking ID (e.g.{' '}
           <span className="font-mono font-semibold text-slate-800">CW-1042</span>), mobile
           number, or vehicle number. Cancelling frees the slot immediately.
         </p>
 
-        <form onSubmit={handleFormSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <form onSubmit={handleFormSubmit} className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:gap-3">
           <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter Booking ID, phone number, or license plate..."
-              className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+              placeholder="Booking ID, mobile, or vehicle no."
+              className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 sm:text-sm"
             />
           </div>
           <button
             type="submit"
             disabled={loading || !query.trim()}
-            className="btn-shimmer rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-50"
+            className="btn-shimmer w-full rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-50 sm:w-auto"
           >
             {loading ? 'Searching...' : 'Find Booking'}
           </button>

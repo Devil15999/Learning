@@ -189,7 +189,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-50/75 via-slate-50 to-white text-slate-900">
+    <div className="min-h-screen overflow-x-clip bg-gradient-to-b from-sky-50/75 via-slate-50 to-white pb-24 text-slate-900 lg:pb-8">
       <Navbar
         activeTab={activeTab}
         onChangeTab={setActiveTab}
@@ -197,13 +197,13 @@ export function App() {
       />
 
       {liveToast && (
-        <div className="animate-scale-in fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl border border-sky-200 bg-white/95 px-4 py-3 text-xs font-semibold text-slate-800 shadow-xl shadow-sky-900/10 backdrop-blur-xl">
-          <BellRing className="h-4 w-4 text-sky-600" />
+        <div className="animate-scale-in fixed bottom-20 left-4 right-4 z-50 flex items-center gap-2.5 rounded-2xl border border-sky-200 bg-white/95 px-4 py-3 text-xs font-semibold text-slate-800 shadow-xl shadow-sky-900/10 backdrop-blur-xl sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-sm">
+          <BellRing className="h-4 w-4 shrink-0 text-sky-600" />
           <span>{liveToast}</span>
         </div>
       )}
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <main className="mx-auto max-w-7xl px-3.5 py-4 sm:px-6 sm:py-8 lg:px-8">
         {activeTab === 'book' && (
           <BookingView
             packages={config.packages}
