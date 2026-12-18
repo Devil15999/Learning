@@ -79,12 +79,12 @@ export function MyBookingsView({
     <div className="mx-auto max-w-4xl space-y-6 animate-fade-up">
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <h1 className="font-display text-2xl font-bold text-slate-900">
-          Find &amp; Manage Booking
+          Check or Manage Your Wash Booking
         </h1>
         <p className="mt-1.5 text-sm text-slate-600">
-          Look up your reservation by Booking ID (e.g.{' '}
-          <span className="font-mono font-semibold text-slate-800">CW-1042</span>), phone
-          number, or license plate. Cancelling immediately frees the slot for other customers.
+          Need to verify your slot time or change plans? Enter your Booking ID (e.g.{' '}
+          <span className="font-mono font-semibold text-slate-800">CW-1042</span>), mobile
+          number, or vehicle number. Cancelling frees the slot immediately.
         </p>
 
         <form onSubmit={handleFormSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row">
