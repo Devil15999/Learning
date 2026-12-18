@@ -5,17 +5,45 @@ import { fileURLToPath } from 'node:url';
 import { TIME_SLOTS, WASH_PACKAGES } from './constants.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+const envPath = path.join(rootDir, '.env');
+
+// Load .env locally if present without overwriting host environment variables
+if (fs.existsSync(envPath)) {
+  const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const key = trimmed.slice(0, eqIdx).trim();
+    const val = trimmed.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, '');
+    if (!(key in process.env)) {
+      process.env[key] = val;
+    }
+  }
+}
+
 const dataDir = path.join(__dirname, 'data');
 fs.mkdirSync(dataDir, { recursive: true });
 
 const localDbPath = path.join(dataDir, 'garage.db');
 const tursoUrl = process.env.TURSO_DATABASE_URL?.trim();
 const tursoAuthToken = process.env.TURSO_AUTH_TOKEN?.trim();
+const hasTursoCredentials = Boolean(
+  tursoUrl && (tursoAuthToken || !tursoUrl.includes('.turso.io'))
+);
 
-export const isRemoteTurso = Boolean(tursoUrl);
+if (tursoUrl && !hasTursoCredentials) {
+  console.warn(
+    'TURSO_DATABASE_URL is set without TURSO_AUTH_TOKEN; falling back to local SQLite until token is provided.'
+  );
+}
+
+export const isRemoteTurso = hasTursoCredentials;
 
 export const db = createClient(
-  tursoUrl
+  hasTursoCredentials
     ? {
         url: tursoUrl,
         authToken: tursoAuthToken,
