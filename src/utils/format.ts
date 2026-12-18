@@ -1,3 +1,7 @@
+export function formatINR(amount: number): string {
+  return `₹${Number(amount || 0).toLocaleString('en-IN')}`;
+}
+
 export function formatDateParts(dateStr: string, todayStr: string) {
   const [y, m, d] = dateStr.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
@@ -18,15 +22,15 @@ export function formatDateParts(dateStr: string, todayStr: string) {
 export function getStatusBadgeStyle(status: string) {
   switch (status) {
     case 'confirmed':
-      return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+      return 'bg-sky-50 text-sky-700 border-sky-200';
     case 'in_bay':
-      return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      return 'bg-amber-50 text-amber-700 border-amber-200';
     case 'completed':
-      return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      return 'bg-emerald-50 text-emerald-700 border-emerald-200';
     case 'cancelled':
-      return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+      return 'bg-rose-50 text-rose-700 border-rose-200';
     default:
-      return 'bg-slate-800 text-slate-300 border-white/10';
+      return 'bg-slate-100 text-slate-700 border-slate-200';
   }
 }
 

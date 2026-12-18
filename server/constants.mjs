@@ -18,7 +18,7 @@ export const WASH_PACKAGES = [
     id: 'express-wash',
     name: 'Express Foam Wash',
     tagline: 'High-pressure rinse, snow foam bath & spot-free dry',
-    price: 29,
+    price: 399,
     durationMin: 30,
     badge: 'Quick Turnaround',
     features: [
@@ -32,7 +32,7 @@ export const WASH_PACKAGES = [
     id: 'signature-detail',
     name: 'Signature Inside & Out',
     tagline: 'Complete exterior shine paired with deep cabin refresh',
-    price: 59,
+    price: 799,
     durationMin: 50,
     badge: 'Most Popular',
     features: [
@@ -46,7 +46,7 @@ export const WASH_PACKAGES = [
     id: 'ceramic-shield',
     name: 'Ceramic Gloss & Shield',
     tagline: 'Hydrophobic SiO2 protection + intensive cabin sanitization',
-    price: 99,
+    price: 1499,
     durationMin: 60,
     badge: '90-Day Protection',
     features: [
@@ -60,7 +60,7 @@ export const WASH_PACKAGES = [
     id: 'showroom-pro',
     name: 'Showroom Pro Bay',
     tagline: 'Top-tier full-bay restoration with engine & undercarriage care',
-    price: 149,
+    price: 2499,
     durationMin: 60,
     badge: 'Full Restoration',
     features: [

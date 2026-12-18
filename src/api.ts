@@ -9,8 +9,10 @@ import type {
   SlotsResponse,
 } from './types';
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
 async function requestJson<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(`${API_BASE}${url}`, {
     headers: {
       'Content-Type': 'application/json',
       ...(options?.headers ?? {}),
@@ -94,7 +96,7 @@ export function subscribeToSlotEvents(
   onEvent: (event: SlotUpdateEvent) => void,
   onStatusChange?: (connected: boolean) => void
 ): () => void {
-  const source = new EventSource('/api/events');
+  const source = new EventSource(`${API_BASE}/api/events`);
 
   source.onopen = () => {
     onStatusChange?.(true);

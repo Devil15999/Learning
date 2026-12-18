@@ -5,6 +5,7 @@ import type { Booking } from '../types';
 import {
   formatBookingStatusLabel,
   formatDateParts,
+  formatINR,
   getStatusBadgeStyle,
 } from '../utils/format';
 
@@ -75,13 +76,15 @@ export function MyBookingsView({
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <div className="rounded-3xl border border-white/10 bg-slate-900/75 p-6 sm:p-8">
-        <h1 className="font-display text-2xl font-bold text-white">Find &amp; Manage Booking</h1>
-        <p className="mt-1.5 text-sm text-slate-400">
+    <div className="mx-auto max-w-4xl space-y-6 animate-fade-up">
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h1 className="font-display text-2xl font-bold text-slate-900">
+          Find &amp; Manage Booking
+        </h1>
+        <p className="mt-1.5 text-sm text-slate-600">
           Look up your reservation by Booking ID (e.g.{' '}
-          <span className="font-mono text-slate-300">CW-1042</span>), phone number, or license
-          plate. Cancelling immediately frees the slot for other customers.
+          <span className="font-mono font-semibold text-slate-800">CW-1042</span>), phone
+          number, or license plate. Cancelling immediately frees the slot for other customers.
         </p>
 
         <form onSubmit={handleFormSubmit} className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -92,20 +95,20 @@ export function MyBookingsView({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Enter Booking ID, phone number, or license plate..."
-              className="w-full rounded-xl border border-white/10 bg-slate-950 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+              className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20"
             />
           </div>
           <button
             type="submit"
             disabled={loading || !query.trim()}
-            className="rounded-xl bg-cyan-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50"
+            className="btn-shimmer rounded-xl bg-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 disabled:opacity-50"
           >
             {loading ? 'Searching...' : 'Find Booking'}
           </button>
         </form>
 
         {recentBookingIds.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
             <span>Recent in this session:</span>
             {recentBookingIds.map((id) => (
               <button
@@ -115,7 +118,7 @@ export function MyBookingsView({
                   setQuery(id);
                   void runSearch(id);
                 }}
-                className="rounded-lg border border-white/10 bg-slate-950 px-2.5 py-1 font-mono text-cyan-300 transition hover:border-cyan-400/50"
+                className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 font-mono font-semibold text-sky-700 transition hover:bg-sky-100"
               >
                 {id}
               </button>
@@ -125,15 +128,15 @@ export function MyBookingsView({
       </div>
 
       {errorMsg && (
-        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
           {errorMsg}
         </div>
       )}
 
       {searched && !loading && results.length === 0 && (
-        <div className="rounded-3xl border border-white/10 bg-slate-900/50 p-10 text-center">
-          <p className="font-display text-lg font-semibold text-white">No bookings found</p>
-          <p className="mt-1 text-sm text-slate-400">
+        <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-xs">
+          <p className="font-display text-lg font-semibold text-slate-900">No bookings found</p>
+          <p className="mt-1 text-sm text-slate-500">
             Check the Booking ID, phone number, or license plate and try again.
           </p>
         </div>
@@ -147,12 +150,12 @@ export function MyBookingsView({
           return (
             <div
               key={booking.id}
-              className="rounded-3xl border border-white/10 bg-slate-900/80 p-5 sm:p-6"
+              className="animate-scale-in rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6"
             >
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-4">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
                 <div>
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-base font-bold text-cyan-300">
+                    <span className="font-mono text-base font-bold text-sky-700">
                       {booking.id}
                     </span>
                     <span
@@ -163,10 +166,10 @@ export function MyBookingsView({
                       {formatBookingStatusLabel(booking.status)}
                     </span>
                   </div>
-                  <h3 className="mt-1.5 font-display text-lg font-bold text-white">
+                  <h3 className="mt-1.5 font-display text-lg font-bold text-slate-900">
                     {booking.packageName}{' '}
-                    <span className="text-slate-400 font-normal">&middot;</span>{' '}
-                    <span className="text-emerald-300">${booking.price}</span>
+                    <span className="font-normal text-slate-400">&middot;</span>{' '}
+                    <span className="text-emerald-700">{formatINR(booking.price)}</span>
                   </h3>
                 </div>
 
@@ -175,7 +178,7 @@ export function MyBookingsView({
                     type="button"
                     disabled={cancellingId === booking.id}
                     onClick={() => handleCancel(booking.id)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50"
                   >
                     <XCircle className="h-4 w-4" />
                     {cancellingId === booking.id ? 'Cancelling...' : 'Cancel & Release Slot'}
@@ -185,28 +188,28 @@ export function MyBookingsView({
 
               <div className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
                 <div className="flex items-start gap-2.5">
-                  <Calendar className="mt-0.5 h-4 w-4 text-cyan-400" />
+                  <Calendar className="mt-0.5 h-4 w-4 text-sky-600" />
                   <div>
-                    <p className="text-xs text-slate-400">Appointment Date</p>
-                    <p className="font-medium text-white">{dateLabel}</p>
+                    <p className="text-xs text-slate-500">Appointment Date</p>
+                    <p className="font-semibold text-slate-900">{dateLabel}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Clock className="mt-0.5 h-4 w-4 text-cyan-400" />
+                  <Clock className="mt-0.5 h-4 w-4 text-sky-600" />
                   <div>
-                    <p className="text-xs text-slate-400">Time Window</p>
-                    <p className="font-medium text-white">{booking.timeLabel}</p>
+                    <p className="text-xs text-slate-500">Time Window</p>
+                    <p className="font-semibold text-slate-900">{booking.timeLabel}</p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Car className="mt-0.5 h-4 w-4 text-cyan-400" />
+                  <Car className="mt-0.5 h-4 w-4 text-sky-600" />
                   <div>
-                    <p className="text-xs text-slate-400">Vehicle</p>
-                    <p className="font-medium text-white">
+                    <p className="text-xs text-slate-500">Vehicle</p>
+                    <p className="font-semibold text-slate-900">
                       {booking.vehicleModel}{' '}
-                      <span className="font-mono text-xs text-slate-300">
+                      <span className="font-mono text-xs text-slate-600">
                         ({booking.licensePlate})
                       </span>
                     </p>

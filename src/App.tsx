@@ -159,16 +159,16 @@ export function App() {
 
   if (bootError) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
-        <div className="max-w-md rounded-3xl border border-rose-500/30 bg-slate-900 p-6 text-center">
-          <h1 className="font-display text-xl font-bold text-white">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+        <div className="max-w-md rounded-3xl border border-rose-200 bg-white p-6 text-center shadow-lg">
+          <h1 className="font-display text-xl font-bold text-slate-900">
             Booking Server Unavailable
           </h1>
-          <p className="mt-2 text-sm text-slate-300">{bootError}</p>
+          <p className="mt-2 text-sm text-slate-600">{bootError}</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-5 rounded-xl bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-slate-950"
+            className="mt-5 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700"
           >
             Retry Connection
           </button>
@@ -179,17 +179,17 @@ export function App() {
 
   if (!config || !selectedDate) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-9 w-9 animate-spin rounded-full border-2 border-cyan-400 border-t-transparent" />
-          <p className="text-sm text-slate-400">Loading live garage schedule...</p>
+          <div className="h-9 w-9 animate-spin rounded-full border-2 border-sky-600 border-t-transparent" />
+          <p className="text-sm font-medium text-slate-500">Loading live garage schedule...</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-gradient-to-b from-sky-50/75 via-slate-50 to-white text-slate-900">
       <Navbar
         activeTab={activeTab}
         onChangeTab={setActiveTab}
@@ -197,8 +197,8 @@ export function App() {
       />
 
       {liveToast && (
-        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl border border-cyan-400/30 bg-slate-900/95 px-4 py-3 text-xs font-medium text-cyan-100 shadow-2xl backdrop-blur-xl">
-          <BellRing className="h-4 w-4 text-cyan-400" />
+        <div className="animate-scale-in fixed bottom-5 right-5 z-50 flex items-center gap-2.5 rounded-2xl border border-sky-200 bg-white/95 px-4 py-3 text-xs font-semibold text-slate-800 shadow-xl shadow-sky-900/10 backdrop-blur-xl">
+          <BellRing className="h-4 w-4 text-sky-600" />
           <span>{liveToast}</span>
         </div>
       )}

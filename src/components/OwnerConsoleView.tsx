@@ -4,7 +4,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock,
-  DollarSign,
+  IndianRupee,
   Lock,
   Play,
   RefreshCw,
@@ -26,6 +26,7 @@ import type {
 import {
   formatBookingStatusLabel,
   formatDateParts,
+  formatINR,
   getStatusBadgeStyle,
 } from '../utils/format';
 
@@ -110,25 +111,25 @@ export function OwnerConsoleView({
   const selectedDateLabel = formatDateParts(selectedDate, today).fullLabel;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-up">
       {/* Header + Date Selector */}
-      <div className="flex flex-col gap-4 rounded-3xl border border-white/10 bg-slate-900/75 p-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-sky-700">
             Garage Owner Console
           </span>
-          <h1 className="mt-1 font-display text-2xl font-bold text-white">
+          <h1 className="mt-1 font-display text-2xl font-bold text-slate-900">
             Bay Schedule &amp; Appointments
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-600">
             Manage incoming customer bookings, update wash progress, or block slots for
             maintenance.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-950 px-3 py-2">
-            <CalendarDays className="h-4 w-4 text-cyan-400" />
+          <div className="flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2">
+            <CalendarDays className="h-4 w-4 text-sky-600" />
             <select
               value={selectedDate}
               onChange={(e) => {
@@ -136,13 +137,16 @@ export function OwnerConsoleView({
                 setShowAllDates(false);
               }}
               aria-label="Select schedule date"
-              className="bg-transparent text-sm font-medium text-white focus:outline-none"
+              className="bg-transparent text-sm font-semibold text-slate-800 focus:outline-none"
             >
               {daySummaries.map((d) => {
                 const info = formatDateParts(d.date, today);
                 return (
-                  <option key={d.date} value={d.date} className="bg-slate-900 text-white">
-                    {info.isToday ? `Today (${info.month} ${info.dayNum})` : `${info.weekday}, ${info.month} ${info.dayNum}`} — {d.bookedCount} booked
+                  <option key={d.date} value={d.date}>
+                    {info.isToday
+                      ? `Today (${info.month} ${info.dayNum})`
+                      : `${info.weekday}, ${info.month} ${info.dayNum}`}{' '}
+                    — {d.bookedCount} booked
                   </option>
                 );
               })}
@@ -154,8 +158,8 @@ export function OwnerConsoleView({
             onClick={() => setShowAllDates((v) => !v)}
             className={`rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
               showAllDates
-                ? 'border-cyan-400 bg-cyan-500/20 text-cyan-200'
-                : 'border-white/10 bg-slate-950 text-slate-300 hover:border-white/25'
+                ? 'border-sky-500 bg-sky-50 text-sky-700'
+                : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
             }`}
           >
             {showAllDates ? 'Showing All Dates' : 'Show All Upcoming'}
@@ -164,7 +168,7 @@ export function OwnerConsoleView({
           <button
             type="button"
             onClick={() => void loadConsoleData()}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-white/25 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -173,7 +177,7 @@ export function OwnerConsoleView({
       </div>
 
       {errorMsg && (
-        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">
           {errorMsg}
         </div>
       )}
@@ -181,57 +185,57 @@ export function OwnerConsoleView({
       {/* Daily KPI Strip */}
       {summary && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <span>Available Slots</span>
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
             </div>
-            <p className="mt-2 font-display text-2xl font-extrabold text-white">
+            <p className="mt-2 font-display text-2xl font-extrabold text-slate-900">
               {summary.availableSlots}
               <span className="text-sm font-medium text-slate-400"> / {summary.totalSlots}</span>
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <span>Booked Vehicles</span>
-              <Lock className="h-4 w-4 text-cyan-400" />
+              <Lock className="h-4 w-4 text-sky-600" />
             </div>
-            <p className="mt-2 font-display text-2xl font-extrabold text-white">
+            <p className="mt-2 font-display text-2xl font-extrabold text-slate-900">
               {summary.bookedSlots}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <span>Blocked / Maintenance</span>
-              <Ban className="h-4 w-4 text-amber-400" />
+              <Ban className="h-4 w-4 text-amber-600" />
             </div>
-            <p className="mt-2 font-display text-2xl font-extrabold text-white">
+            <p className="mt-2 font-display text-2xl font-extrabold text-slate-900">
               {summary.blockedSlots}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4">
-            <div className="flex items-center justify-between text-xs text-slate-400">
+          <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 shadow-xs transition hover:-translate-y-0.5 hover:shadow-sm">
+            <div className="flex items-center justify-between text-xs font-semibold text-emerald-700">
               <span>Day Revenue Est.</span>
-              <DollarSign className="h-4 w-4 text-emerald-400" />
+              <IndianRupee className="h-4 w-4 text-emerald-600" />
             </div>
-            <p className="mt-2 font-display text-2xl font-extrabold text-emerald-300">
-              ${summary.revenueEstimate}
+            <p className="mt-2 font-display text-2xl font-extrabold text-emerald-800">
+              {formatINR(summary.revenueEstimate)}
             </p>
           </div>
         </div>
       )}
 
       {/* Bay Slot Control Grid for Selected Date */}
-      <section className="rounded-3xl border border-white/10 bg-slate-900/70 p-5 sm:p-6">
+      <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4">
           <div>
-            <h2 className="font-display text-base font-bold text-white">
+            <h2 className="font-display text-base font-bold text-slate-900">
               Bay Slot Controls — {selectedDateLabel}
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               Block open slots for lunch, maintenance, or walk-in cars so online users cannot
               book them.
             </p>
@@ -248,27 +252,29 @@ export function OwnerConsoleView({
             return (
               <div
                 key={slot.id}
-                className={`flex flex-col justify-between rounded-2xl border p-3 ${
+                className={`flex flex-col justify-between rounded-2xl border p-3 transition ${
                   isBooked
-                    ? 'border-cyan-500/30 bg-cyan-500/10'
+                    ? 'border-sky-200 bg-sky-50/70'
                     : isBlocked
-                    ? 'border-amber-500/30 bg-amber-500/10'
+                    ? 'border-amber-200 bg-amber-50/70'
                     : isPast
-                    ? 'border-white/5 bg-slate-950/40 opacity-50'
-                    : 'border-white/10 bg-slate-950/80'
+                    ? 'border-slate-200 bg-slate-100 opacity-60'
+                    : 'border-slate-200 bg-slate-50/50 hover:bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-bold text-white">{slot.label}</span>
+                  <span className="font-display text-sm font-bold text-slate-900">
+                    {slot.label}
+                  </span>
                   <span
-                    className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
+                    className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                       isBooked
-                        ? 'bg-cyan-400/20 text-cyan-200'
+                        ? 'bg-sky-100 text-sky-700'
                         : isBlocked
-                        ? 'bg-amber-400/20 text-amber-200'
+                        ? 'bg-amber-100 text-amber-700'
                         : isPast
-                        ? 'bg-slate-800 text-slate-400'
-                        : 'bg-emerald-500/15 text-emerald-300'
+                        ? 'bg-slate-200 text-slate-500'
+                        : 'bg-emerald-100 text-emerald-700'
                     }`}
                   >
                     {slot.status}
@@ -277,7 +283,7 @@ export function OwnerConsoleView({
 
                 <div className="mt-3">
                   {isBooked ? (
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-cyan-200">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-sky-700">
                       <Lock className="h-3 w-3" /> Reserved
                     </span>
                   ) : isPast ? (
@@ -291,8 +297,8 @@ export function OwnerConsoleView({
                       onClick={() => handleToggleBlock(slot.id, isBlocked)}
                       className={`flex w-full items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold transition ${
                         isBlocked
-                          ? 'bg-amber-500/20 text-amber-200 hover:bg-amber-500/30'
-                          : 'border border-white/10 bg-slate-900 text-slate-300 hover:border-amber-400/40 hover:text-amber-200'
+                          ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                          : 'border border-slate-300 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50 hover:text-amber-800'
                       }`}
                     >
                       {isBlocked ? (
@@ -316,33 +322,33 @@ export function OwnerConsoleView({
       </section>
 
       {/* Bookings List */}
-      <section className="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/70">
-        <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
-          <h2 className="font-display text-base font-bold text-white">
+      <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-4">
+          <h2 className="font-display text-base font-bold text-slate-900">
             {showAllDates ? 'All Upcoming Appointments' : `Appointments for ${selectedDateLabel}`}
           </h2>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs font-medium text-slate-500">
             {adminData?.bookings.length ?? 0} total records
           </span>
         </div>
 
         {!adminData || adminData.bookings.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-400">
+          <div className="p-10 text-center text-sm text-slate-500">
             No appointments scheduled for this view yet.
           </div>
         ) : (
-          <div className="divide-y divide-white/10">
+          <div className="divide-y divide-slate-100">
             {adminData.bookings.map((b) => {
               const isBusy = busyBookingId === b.id;
               return (
                 <div
                   key={b.id}
-                  className="flex flex-col gap-4 px-6 py-4 transition hover:bg-white/[0.02] lg:flex-row lg:items-center lg:justify-between"
+                  className="flex flex-col gap-4 px-6 py-4 transition hover:bg-slate-50/70 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="font-mono text-xs font-bold text-cyan-300">{b.id}</span>
-                      <span className="rounded-lg bg-slate-950 px-2 py-0.5 text-xs font-semibold text-white">
+                      <span className="font-mono text-xs font-bold text-sky-700">{b.id}</span>
+                      <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-800">
                         {b.date} &middot; {b.timeLabel}
                       </span>
                       <span
@@ -355,17 +361,19 @@ export function OwnerConsoleView({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                      <span className="font-semibold text-white">{b.customerName}</span>
-                      <span className="text-slate-400">{b.customerPhone}</span>
-                      <span className="text-slate-300">
+                      <span className="font-semibold text-slate-900">{b.customerName}</span>
+                      <span className="text-slate-500">{b.customerPhone}</span>
+                      <span className="text-slate-700">
                         {b.vehicleModel} ({b.vehicleType}) &middot;{' '}
-                        <span className="font-mono text-cyan-200">{b.licensePlate}</span>
+                        <span className="font-mono font-semibold text-sky-800">
+                          {b.licensePlate}
+                        </span>
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-400">
-                      <span className="font-medium text-emerald-300">${b.price}</span> &middot;{' '}
-                      {b.packageName}
+                    <p className="text-xs text-slate-500">
+                      <span className="font-semibold text-emerald-700">{formatINR(b.price)}</span>{' '}
+                      &middot; {b.packageName}
                       {b.notes ? ` — Note: "${b.notes}"` : ''}
                     </p>
                   </div>
@@ -376,7 +384,7 @@ export function OwnerConsoleView({
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleStatusUpdate(b.id, 'in_bay')}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/30 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3 py-2 text-xs font-semibold text-amber-800 transition hover:bg-amber-200 disabled:opacity-50"
                       >
                         <Play className="h-3.5 w-3.5" />
                         Start Wash
@@ -388,7 +396,7 @@ export function OwnerConsoleView({
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleStatusUpdate(b.id, 'completed')}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500/20 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/30 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-100 px-3 py-2 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-200 disabled:opacity-50"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Complete
@@ -400,7 +408,7 @@ export function OwnerConsoleView({
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleStatusUpdate(b.id, 'cancelled')}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-500/20 disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50"
                       >
                         <XCircle className="h-3.5 w-3.5" />
                         Cancel &amp; Free Slot
